@@ -18,7 +18,7 @@ const ProductsData = [
   {
     id: 2,
     img: img2,
-    title: "Women western",
+    title: "Women Western",
     rating: 4.5,
     color: "Navy Blue",
     aosDelay: "200",
@@ -28,7 +28,7 @@ const ProductsData = [
     img: img4,
     title: "Goggles",
     rating: 4.7,
-    color: "brown",
+    color: "Brown",
     aosDelay: "400",
   },
   {
@@ -51,55 +51,68 @@ const ProductsData = [
 
 const Product = () => {
   return (
-    <div id="top-rated" className="mt-14 mb-12">
-      <div className="container">
-        {/* Header section */}
-        <div className="text-center mb-10 max-w-[600px] mx-auto">
-          <h1 data-aos="fade-up" className="text-4xl text-orange-500 font-bold">
-            Our Top Rated Products
-          </h1>
-          <p data-aos="fade-up" className="text-2xl text-gray-500 mt-5">
-            Here are our Top Selling Products for you
+    <section id="top-rated" className="py-20 bg-gray-50">
+      <div className="container mx-auto px-6">
+        {/* Header */}
+        <div className="text-center mb-14 max-w-2xl mx-auto">
+          <h2
+            data-aos="fade-up"
+            className="text-4xl sm:text-5xl font-extrabold text-gray-900"
+          >
+            Top Rated Products
+          </h2>
+          <p
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="text-lg text-gray-600 mt-4"
+          >
+            Discover our best-selling products loved by customers worldwide.
           </p>
         </div>
-        {/* Body section */}
-        <div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 place-items-center gap-5">
-            {/* card section */}
-            {ProductsData.map((data) => (
-              <div
-                data-aos="fade-up"
-                data-aos-delay={data.aosDelay}
-                key={data.id}
-                className="space-y-3"
-              >
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 place-items-center">
+          {ProductsData.map((data) => (
+            <div
+              key={data.id}
+              data-aos="fade-up"
+              data-aos-delay={data.aosDelay}
+              className="group bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden w-full max-w-[220px]"
+            >
+              {/* Image */}
+              <div className="relative overflow-hidden">
                 <img
                   src={data.img}
-                  alt=""
-                  className="h-[220px] w-[150px] object-cover rounded-[30px]"
+                  alt={data.title}
+                  className="h-[240px] w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div>
-                  <h3 className="font-bold text-orange-500 text-1xl">
-                    {data.title}
-                  </h3>
-                  <p className="text-sm text-gray-600">{data.color}</p>
-                  <div className="flex items-center gap-1">
-                    <FaStar className="text-yellow-400" />
-                    <span>{data.rating}</span>
-                  </div>
+
+                {/* Rating badge */}
+                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 shadow">
+                  <FaStar className="text-yellow-400 text-sm" />
+                  <span className="text-sm font-semibold">{data.rating}</span>
                 </div>
               </div>
-            ))}
-          </div>
-          {/* view all button */}
-          <div className="flex justify-center">
-            <button className="text-center mt-10 cursor-pointer bg-primary text-white py-1 px-5 rounded-md">
-              View All Button
-            </button>
-          </div>
+
+              {/* Content */}
+              <div className="p-4 space-y-2 text-center">
+                <h3 className="text-lg font-bold text-gray-800 group-hover:text-orange-500 transition">
+                  {data.title}
+                </h3>
+                <p className="text-sm text-gray-500">{data.color}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="flex justify-center mt-14">
+          <button className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 hover:scale-105">
+            View All Products
+          </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

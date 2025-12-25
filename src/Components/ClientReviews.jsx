@@ -48,24 +48,54 @@ const reviewsData = [
 
 const ClientReviews = () => {
   return (
-    <section id="client-reviews" className="bg-white py-12 px-6">
-      <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl font-bold text-orange-500 mb-8">
-          What Our Clients Say
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section
+      id="client-reviews"
+      className="py-24 bg-gradient-to-b from-orange-50 to-white"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900">
+            Loved by Our Customers
+          </h2>
+          <p className="mt-4 text-lg text-gray-500">
+            Trusted by hundreds of happy shoppers across the country.
+          </p>
+        </div>
+
+        {/* Reviews Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviewsData.map((review) => (
             <div
               key={review.id}
-              className="bg-orange-50 shadow-md rounded-2xl p-6 border border-orange-200 hover:shadow-lg transition"
+              className="relative bg-white/80 backdrop-blur
+              border border-orange-100 rounded-3xl p-6 shadow-lg
+              hover:shadow-2xl hover:-translate-y-1 transition duration-300"
             >
-              <div className="flex justify-center mb-3">
-                {[...Array(review.rating)].map((_, i) => (
-                  <FaStar key={i} className="text-orange-500" />
-                ))}
+              {/* Rating Badge */}
+              <div className="absolute top-4 right-4 bg-orange-100 text-orange-600 text-sm font-bold px-3 py-1 rounded-full">
+                {review.rating}.0 ★
               </div>
-              <p className="text-gray-700 italic mb-4">"{review.review}"</p>
-              <h4 className="font-semibold text-orange-600">- {review.name}</h4>
+
+              {/* Avatar */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="h-12 w-12 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-lg">
+                  {review.name.charAt(0)}
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900">{review.name}</h4>
+                  <div className="flex gap-1">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <FaStar key={i} className="text-yellow-400 text-sm" />
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Review Text */}
+              <p className="text-gray-600 italic leading-relaxed">
+                “{review.review}”
+              </p>
             </div>
           ))}
         </div>
