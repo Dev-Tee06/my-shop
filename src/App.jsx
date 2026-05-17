@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import LoadingScreen from "./Components/LoadingScreen";
 import Navbar from "./Components/Navbar";
 import Hero from "./Components/Hero";
 import Product from "./Components/Product";
@@ -13,6 +15,8 @@ import Footer from "./Components/Footer";
 import { CartProvider } from "./Components/CartContext";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
   const handleOrderPopup = () => {
     alert("Order popup triggered!");
   };
@@ -20,6 +24,10 @@ function App() {
   return (
     <CartProvider>
       <Router>
+        <AnimatePresence mode="wait">
+          {isLoading && <LoadingScreen key="loading" onComplete={() => setIsLoading(false)} />}
+        </AnimatePresence>
+
         {/* Navbar should always show */}
         <Navbar handleOrderPopup={handleOrderPopup} />
 

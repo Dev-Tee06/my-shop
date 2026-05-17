@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import img1 from "../assets/img1.jpeg";
 import img2 from "../assets/img2.jpeg";
 import img3 from "../assets/img3.jpeg";
@@ -13,7 +14,6 @@ const ProductsData = [
     title: "Women Ethnic",
     rating: 5.0,
     color: "Burgundy",
-    aosDelay: "0",
   },
   {
     id: 2,
@@ -21,7 +21,6 @@ const ProductsData = [
     title: "Women Western",
     rating: 4.5,
     color: "Navy Blue",
-    aosDelay: "200",
   },
   {
     id: 3,
@@ -29,7 +28,6 @@ const ProductsData = [
     title: "Goggles",
     rating: 4.7,
     color: "Brown",
-    aosDelay: "400",
   },
   {
     id: 4,
@@ -37,7 +35,6 @@ const ProductsData = [
     title: "Tailored Suit",
     rating: 4.4,
     color: "Black",
-    aosDelay: "600",
   },
   {
     id: 5,
@@ -45,72 +42,93 @@ const ProductsData = [
     title: "TESS T-Shirt",
     rating: 4.5,
     color: "Black",
-    aosDelay: "800",
   },
 ];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.15 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 const Product = () => {
   return (
     <section id="top-rated" className="py-20 bg-gray-50">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-14 max-w-2xl mx-auto">
-          <h2
-            data-aos="fade-up"
-            className="text-4xl sm:text-5xl font-extrabold text-gray-900"
-          >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-14 max-w-2xl mx-auto"
+        >
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900">
             Top Rated Products
           </h2>
-          <p
-            data-aos="fade-up"
-            data-aos-delay="100"
-            className="text-lg text-gray-600 mt-4"
-          >
+          <p className="text-lg text-gray-600 mt-4">
             Discover our best-selling products loved by customers worldwide.
           </p>
-        </div>
+        </motion.div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 place-items-center">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 place-items-center"
+        >
           {ProductsData.map((data) => (
-            <div
+            <motion.div
+              variants={cardVariants}
               key={data.id}
-              data-aos="fade-up"
-              data-aos-delay={data.aosDelay}
-              className="group bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden w-full max-w-[220px]"
+              className="group bg-white rounded-2xl shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden w-full max-w-[220px]"
             >
               {/* Image */}
               <div className="relative overflow-hidden">
                 <img
                   src={data.img}
                   alt={data.title}
-                  className="h-[240px] w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="h-[240px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {/* Rating badge */}
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 shadow">
+                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                   <FaStar className="text-yellow-400 text-sm" />
                   <span className="text-sm font-semibold">{data.rating}</span>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-4 space-y-2 text-center">
-                <h3 className="text-lg font-bold text-gray-800 group-hover:text-orange-500 transition">
+              <div className="p-4 space-y-1 text-center">
+                <h3 className="text-lg font-bold text-gray-800 group-hover:text-orange-500 transition-colors">
                   {data.title}
                 </h3>
-                <p className="text-sm text-gray-500">{data.color}</p>
+                <p className="text-sm text-gray-500 font-medium">{data.color}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* CTA */}
-        <div className="flex justify-center mt-14">
-          <button className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 hover:scale-105">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex justify-center mt-14"
+        >
+          <button className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 hover:shadow-orange-500/30 hover:-translate-y-1">
             View All Products
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import {
   FaFacebookF,
   FaTwitter,
@@ -8,25 +9,31 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+    <footer className="bg-gray-900 text-white overflow-hidden">
       {/* Top Section */}
-      <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12"
+      >
         {/* Brand Info */}
-        <div className="space-y-4">
-          <h2 className="text-3xl font-extrabold tracking-wide">TESS-STORE</h2>
-          <p className="text-white/90">
+        <div className="space-y-6 lg:col-span-2">
+          <h2 className="text-3xl font-extrabold tracking-wide text-white">TESS<span className="text-orange-500">.</span></h2>
+          <p className="text-gray-400 max-w-md leading-relaxed text-lg">
             Your one-stop shop for quality products at affordable prices. We
-            make online shopping easy and reliable.
+            make online shopping easy, premium, and reliable.
           </p>
-          <div className="flex space-x-4 mt-2">
+          <div className="flex space-x-4 pt-2">
             {[FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn].map(
               (Icon, idx) => (
                 <a
                   key={idx}
                   href="#"
-                  className="bg-white text-orange-500 p-3 rounded-full shadow-lg hover:scale-110 hover:bg-orange-600 hover:text-white transition transform duration-300"
+                  className="bg-gray-800 text-gray-300 p-3.5 rounded-full hover:-translate-y-1 hover:bg-orange-600 hover:text-white transition-all duration-300"
                 >
-                  <Icon />
+                  <Icon size={18} />
                 </a>
               )
             )}
@@ -34,62 +41,51 @@ const Footer = () => {
         </div>
 
         {/* Quick Links */}
-        <div className="space-y-4">
-          <h3 className="text-2xl font-semibold mb-3">Quick Links</h3>
-          <ul className="space-y-2">
-            <li>
-              <a
-                href="#"
-                className="font-medium hover:text-white/90 transition"
-              >
-                Home
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="font-medium hover:text-white/90 transition"
-              >
-                Shop
-              </a>
-            </li>
-            <li>
-              <a
-                href="#client-reviews"
-                className="font-medium hover:text-white/90 transition"
-              >
-                Client Reviews
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                className="font-medium hover:text-white/90 transition"
-              >
-                Contact
-              </a>
-            </li>
+        <div className="space-y-6">
+          <h3 className="text-xl font-bold text-white">Quick Links</h3>
+          <ul className="space-y-3">
+            {["Home", "Shop", "Client Reviews", "Contact"].map((link, i) => (
+              <li key={i}>
+                <a
+                  href={`#${link.toLowerCase().replace(" ", "-")}`}
+                  className="text-gray-400 font-medium hover:text-orange-500 transition-colors inline-block"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
         {/* Contact Info */}
-        <div className="space-y-4">
-          <h3 className="text-2xl font-semibold mb-3">Contact Us</h3>
-          <ul className="space-y-2 text-white/90">
-            <li className="flex items-center gap-2">
-              📍 123 Akure, Ondo State, Nigeria
+        <div className="space-y-6">
+          <h3 className="text-xl font-bold text-white">Contact Us</h3>
+          <ul className="space-y-4 text-gray-400">
+            <li className="flex items-start gap-3">
+              <span className="text-orange-500 mt-1">📍</span>
+              <span className="leading-relaxed">123 Akure, Ondo State, Nigeria</span>
             </li>
-            <li className="flex items-center gap-2">📞 +234 706 115 8745</li>
-            <li className="flex items-center gap-2">
-              📧 support@Tess-store.com
+            <li className="flex items-center gap-3">
+              <span className="text-orange-500">📞</span>
+              <span>+234 706 115 8745</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="text-orange-500">📧</span>
+              <span>support@tessstore.com</span>
             </li>
           </ul>
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom Section */}
-      <div className="border-t border-white/30 py-5 text-center text-white/80 text-sm">
-        <p>© {new Date().getFullYear()} Tess Store. All rights reserved.</p>
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm font-medium">
+          <p>© {new Date().getFullYear()} Tess Store. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          </div>
+        </div>
       </div>
     </footer>
   );
